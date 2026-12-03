@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gta6/contact.dart';
 import 'package:gta6/layout.dart';
 
 void main() {
@@ -28,25 +29,47 @@ class MyHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: const Text('Home Page'),
       ),
       body: const Center(
-        child: Text('Press the button to go to the next page!'),
+        child: Text('Welcome to the Home Page!'),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const LayoutPage()),
-          );
-        },
-        tooltip: 'Go to Layout',
-        child: const Icon(Icons.open_in_new),
+      floatingActionButton: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Container(
+            margin: const EdgeInsets.all(10.0),
+            child: FloatingActionButton(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ContactPage()),
+                );
+              },
+              tooltip: 'Go to Contact',
+              child: const Text('Contact'),
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.all(10.0),
+            child: FloatingActionButton(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LayoutPage()),
+                );
+              },
+              tooltip: 'Go to Layout',
+              child: const Text('Layout'),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
-
-
-
-

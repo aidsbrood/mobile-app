@@ -11,8 +11,8 @@ class LayoutPage extends StatelessWidget {
         body: Center(
           child: Image.asset(
             'assets/image1.jpeg', // Path to the local image
-            width: 150, // Set width
-            height: 150, // Set height
+            width: 400, // Set width
+            height: 800, // Set height
             fit: BoxFit.cover, // Fit the image within the container
           ),
         ),
